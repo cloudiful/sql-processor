@@ -22,5 +22,5 @@ target/
 
 # Lockfiles generated locally (not committed)
 bun.lock
-frontend/bun.lock
+bun.lockb
 Cargo.lock
