@@ -1,12 +1,16 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@cloudiful/ui/styles.css';
+@import '@cloudiful/ui/controls.css';
+@import '@cloudiful/ui/form.css';
+@import '@cloudiful/ui/feedback.css';
 
 :root {
-  --terminal-font-stack: Monaco, "Lucida Console", "Courier New", Courier, monospace;
+  --terminal-font-stack: Monaco, 'Lucida Console', 'Courier New', Courier, monospace;
 }
 
 html,
 body,
-#app {
+#root {
   min-height: 100%;
 }
 
@@ -24,4 +28,178 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+.theme-night {
+  color-scheme: dark;
+  --terminal-bg: #050805;
+  --panel-bg: rgba(7, 12, 7, 0.88);
+  --panel-border: #16321d;
+  --panel-shadow: 0 0 0 1px rgba(72, 168, 96, 0.06);
+  --heading: #dbffe5;
+  --body-text: #8ce29f;
+  --meta: #5ea96e;
+  --subcard-bg: #081008;
+  --subcard-border: #17341f;
+  --cfui-bg: #050805;
+  --cfui-side: #081008;
+  --cfui-ink: #d6ffe1;
+  --cfui-muted: #74c786;
+  --cfui-line: #16321d;
+  --cfui-active: #16321d;
+  --cfui-accent: #79ff97;
+  --cfui-accent-ink: #041008;
+  --cfui-control-border: #2a5d34;
+  --cfui-font-sans: var(--terminal-font-stack);
+  --cfui-radius: 8px;
+  --cfui-radius-sm: 6px;
+}
+
+.theme-day {
+  color-scheme: light;
+  --terminal-bg: #edf2ed;
+  --panel-bg: rgba(242, 246, 242, 0.96);
+  --panel-border: #c7d1c7;
+  --panel-shadow: 0 0 0 1px rgba(19, 34, 56, 0.04);
+  --heading: #102033;
+  --body-text: #31455b;
+  --meta: #5b7088;
+  --subcard-bg: #ffffff;
+  --subcard-border: #dce4dc;
+  --cfui-bg: #edf2ed;
+  --cfui-side: #f7faf7;
+  --cfui-ink: #102033;
+  --cfui-muted: #49627c;
+  --cfui-line: #c7d1c7;
+  --cfui-active: #dbe8f5;
+  --cfui-accent: #1455ff;
+  --cfui-accent-ink: #f5f9ff;
+  --cfui-control-border: #9da99d;
+  --cfui-font-sans: var(--terminal-font-stack);
+  --cfui-radius: 8px;
+  --cfui-radius-sm: 6px;
+}
+
+.theme-day :is(.cfui-control-button, .cfui-control-field, .cfui-control-check, .cfui-control-switch) {
+  color-scheme: light;
+}
+
+.app-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--terminal-bg);
+  color: var(--heading);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.app-content {
+  position: relative;
+  z-index: 10;
+  margin-inline: auto;
+  display: flex;
+  width: min(1680px, calc(100% - 20px));
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+@media (min-width: 1280px) {
+  .app-content {
+    gap: 16px;
+    padding-block: 16px;
+  }
+}
+
+.cfui-field .cfui-control-field {
+  width: 100%;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel-bg);
+  padding: 16px;
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(4px);
+}
+
+.panel > .cfui-settings {
+  gap: 12px;
+}
+
+.panel .cfui-settings-copy > h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.subcard {
+  border: 1px solid var(--subcard-border);
+  border-radius: 8px;
+  background: var(--subcard-bg);
+  padding: 12px;
+}
+
+.subcard > .cfui-settings {
+  gap: 10px;
+}
+
+.subcard .cfui-settings-copy > h2 {
+  font-size: 16px;
+  color: var(--heading);
+}
+
+.subcard .cfui-settings-actions {
+  flex: 1 1 100%;
+}
+
+.summary-card {
+  margin-top: 2px;
+  border: 1px solid var(--subcard-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  padding: 8px 12px;
+}
+
+.editor-panel {
+  display: flex;
+  min-height: 460px;
+  flex-direction: column;
+}
+
+.editor-panel > .cfui-settings {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.editor-body {
+  margin-top: 12px;
+  min-height: 360px;
+  flex: 1;
+}
+
+.editor-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--subcard-bg);
+  color: var(--meta);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.issue-card {
+  border: 1px solid var(--subcard-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  padding: 8px 12px;
 }

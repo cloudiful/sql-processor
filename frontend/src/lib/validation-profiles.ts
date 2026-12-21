@@ -1,15 +1,29 @@
 const profilesStorageKey = 'sql-processor.validationProfiles'
 const selectedProfileStorageKey = 'sql-processor.selectedValidationProfileId'
 
+export type ValidationProfile = {
+  id: string
+  profileName: string
+  enabled: boolean
+  host: string
+  port: string
+  service: string
+  username: string
+  password: string
+  timeoutSeconds: string
+}
+
+type StoredValidationProfile = Partial<ValidationProfile> | null | undefined
+
 function canUseStorage() {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
 }
 
-function nextProfileName(index) {
+function nextProfileName(index: number) {
   return `测试库 ${index}`
 }
 
-export function createValidationProfile(name = nextProfileName(1)) {
+export function createValidationProfile(name = nextProfileName(1)): ValidationProfile {
   return {
     id: `validation-profile-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     profileName: name,
@@ -23,7 +37,7 @@ export function createValidationProfile(name = nextProfileName(1)) {
   }
 }
 
-export function cloneValidationProfile(profile) {
+export function cloneValidationProfile(profile: StoredValidationProfile): ValidationProfile {
   return {
     id: profile?.id || '',
     profileName: profile?.profileName || '',
@@ -37,28 +51,31 @@ export function cloneValidationProfile(profile) {
   }
 }
 
-function normalizeProfiles(rawProfiles) {
+function normalizeProfiles(rawProfiles: unknown): ValidationProfile[] {
   if (!Array.isArray(rawProfiles) || rawProfiles.length === 0) {
     return [createValidationProfile()]
   }
 
-  return rawProfiles.map((profile, index) => ({
-    ...createValidationProfile(nextProfileName(index + 1)),
-    ...cloneValidationProfile(profile),
-    id: profile?.id || createValidationProfile().id,
-    profileName: profile?.profileName || nextProfileName(index + 1),
-    password: '',
-  }))
+  return rawProfiles.map((profile, index) => {
+    const stored = profile as StoredValidationProfile
+    return {
+      ...createValidationProfile(nextProfileName(index + 1)),
+      ...cloneValidationProfile(stored),
+      id: stored?.id || createValidationProfile().id,
+      profileName: stored?.profileName || nextProfileName(index + 1),
+      password: '',
+    }
+  })
 }
 
-function profilesForStorage(profiles) {
+function profilesForStorage(profiles: ValidationProfile[]) {
   return normalizeProfiles(profiles).map((profile) => ({
     ...profile,
     password: '',
   }))
 }
 
-export function loadValidationProfiles() {
+export function loadValidationProfiles(): ValidationProfile[] {
   if (!canUseStorage()) {
     return [createValidationProfile()]
   }
@@ -74,14 +91,14 @@ export function loadValidationProfiles() {
   }
 }
 
-export function saveValidationProfiles(profiles) {
+export function saveValidationProfiles(profiles: ValidationProfile[]) {
   if (!canUseStorage()) {
     return
   }
   window.localStorage.setItem(profilesStorageKey, JSON.stringify(profilesForStorage(profiles)))
 }
 
-export function loadSelectedValidationProfileId(profiles) {
+export function loadSelectedValidationProfileId(profiles: ValidationProfile[]) {
   if (!canUseStorage()) {
     return profiles[0]?.id || ''
   }
@@ -93,23 +110,23 @@ export function loadSelectedValidationProfileId(profiles) {
   return profiles[0]?.id || ''
 }
 
-export function saveSelectedValidationProfileId(profileId) {
+export function saveSelectedValidationProfileId(profileId: string) {
   if (!canUseStorage()) {
     return
   }
   window.localStorage.setItem(selectedProfileStorageKey, profileId)
 }
 
-export function findValidationProfile(profiles, profileId) {
+export function findValidationProfile(profiles: ValidationProfile[], profileId: string) {
   return profiles.find((profile) => profile.id === profileId) || null
 }
 
-export function getValidationProfileMissingFields(profile) {
-  const missing = []
+export function getValidationProfileMissingFields(profile: ValidationProfile | null | undefined) {
+  const missing: string[] = []
   if (!profile?.host?.trim()) {
     missing.push('host')
   }
-  if (!String(profile?.port || '').trim() || Number(profile.port) <= 0) {
+  if (!String(profile?.port || '').trim() || Number(profile?.port) <= 0) {
     missing.push('port')
   }
   if (!profile?.service?.trim()) {
@@ -124,11 +141,11 @@ export function getValidationProfileMissingFields(profile) {
   return missing
 }
 
-export function isValidationProfileComplete(profile) {
+export function isValidationProfileComplete(profile: ValidationProfile) {
   return getValidationProfileMissingFields(profile).length === 0
 }
 
-export function buildValidationConfig(profile) {
+export function buildValidationConfig(profile: ValidationProfile | null | undefined) {
   if (!profile) {
     return null
   }

@@ -21,7 +21,7 @@ export async function processSqlRequest(input: ProcessRequest): Promise<ProcessR
     })
   } catch (error) {
     if (error instanceof SyntaxError) {
-      throw new Error('服务返回了空响应，请检查后端日志。')
+      throw new Error('服务返回了空响应，请检查后端日志。', { cause: error })
     }
     throw error
   }
