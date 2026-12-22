@@ -1,0 +1,34 @@
+name: Docker Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  docker-publish:
+    uses: actions/workflows/.forgejo/workflows/docker-publish.yml@main
+    with:
+      builds: >-
+        [{"platform":"linux/amd64","runner":"aio"}]
+      build_command: cargo build --release --bin sql-processor
+      binary_mappings: >-
+        [{"source":"target/release/sql-processor","destination":"sql-processor"}]
+      after_build_command: >-
+        "$RUST_OUTPUT_DIRECTORY/sql-processor" openapi export --output openapi/openapi.json
+      frontend_phase: after
+      frontend_working_directory: frontend
+      frontend_build_command: |
+        bun run build
+        test -f dist/index.html
+        mkdir -p ../ci-image-input/frontend-dist
+        cp -R dist/. ../ci-image-input/frontend-dist/
+      push: ${{ github.event_name != 'pull_request' }}
