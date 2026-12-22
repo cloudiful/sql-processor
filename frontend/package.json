@@ -4,26 +4,32 @@
   "version": "0.1.2",
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
-    "build": "nuxt generate",
-    "preview": "nuxt preview",
+    "dev": "vite",
+    "build": "bun run generate:types && bun run typecheck && vite build",
+    "preview": "vite preview",
     "generate:types": "openapi-typescript ../openapi/openapi.json -o src/lib/api-types.ts",
-    "typecheck": "nuxt typecheck",
+    "typecheck": "bun check --no-script -b",
+    "lint": "bun lint --no-script",
     "test": "bun test"
   },
   "dependencies": {
-    "@nuxt/ui": "^3.3.7",
-    "@nuxtjs/i18n": "^9.5.6",
+    "@cloudiful/ui": "git+https://github.com/cloudiful/ui.git#main",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.7",
+    "lucide-react": "^1.91.0",
     "monaco-editor": "^0.56.0",
-    "nuxt": "^3.21.11",
     "openapi-fetch": "^0.17.0",
-    "vue": "^3.5.42",
-    "vue-i18n": "^10.0.8"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "openapi-typescript": "^7.13.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.11"
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
   }
 }

@@ -4,7 +4,7 @@ import 'monaco-editor/languages/definitions/sql/register'
 
 self.MonacoEnvironment = {
   getWorker(_, label) {
-    return new editorWorker({ name: label, type: 'module' })
+    return new editorWorker({ name: label })
   },
 }
 
